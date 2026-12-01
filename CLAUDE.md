@@ -14,8 +14,13 @@ Figma 「실습 파일 공유」(`1ESqGrqPe5EJK5oIOJlyrK`)의 Light 화면을 �
 
 ```
 npm run dev      # http://localhost:5173
-npm run build    # tsc -b + vite build
+npm run build    # tsc -b + vite build (base: /chat-web/)
+npm run deploy   # 빌드 → gh-pages 브랜치 강제 push (GitHub Pages)
 ```
+
+- 사이트: https://deemodesignstudio-stack.github.io/chat-web/ — Pages 소스는 `gh-pages` 브랜치. `main`에 올려도 사이트는 바뀌지 않으니 `npm run deploy`까지 실행한다.
+- 라우터는 `BrowserRouter basename={import.meta.env.BASE_URL}`. 링크는 항상 라우터의 `Link`/`NavLink`로 (절대 경로 `<a href="/…">` 금지).
+- 하위 경로 직접 접속은 `404.html`(index 복사본)로 앱이 뜨지만 HTTP 상태는 404다.
 
 ## 폴더
 
