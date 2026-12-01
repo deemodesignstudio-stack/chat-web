@@ -1,0 +1,178 @@
+.search {
+  padding-top: 120px;
+}
+
+.subtext {
+  padding-top: var(--spacing-scale-15);
+}
+
+/* ── Search Bar ── */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  margin-top: var(--spacing-scale-25);
+  padding: var(--spacing-scale-10) var(--spacing-scale-10) var(--spacing-scale-10) var(--spacing-scale-20);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-brand-primary);
+  border-radius: var(--radius-container-medium);
+}
+
+.searchBarDisabled {
+  border-color: var(--border-neutral-primary);
+}
+
+.query {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-05);
+  color: var(--icon-neutral-secondary);
+}
+
+.query input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground-neutral-primary);
+  font: var(--font-body-medium);
+  letter-spacing: var(--font-body-medium-tracking);
+}
+.query input::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+.query input:focus-visible {
+  box-shadow: none;
+}
+.query input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.queryIcon {
+  flex-shrink: 0;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.searchButton {
+  min-width: 44px;
+}
+
+/* PC: 필터 묶음을 풀어서 검색바 안 순서를 order로 정한다 */
+@media (min-width: 768px) {
+  .filters {
+    display: contents;
+  }
+  .query {
+    order: 0;
+  }
+  .filters > * {
+    order: 1;
+  }
+  .filters > .searchButton {
+    order: 2;
+  }
+
+  /* 기본 상태(Search-01): 카테고리 · 기간 · 검색어 · 검색, 돋보기 아이콘 없음 */
+  .searchBarDefault .filters > :not(.searchButton) {
+    order: -1;
+  }
+  .searchBarDefault .queryIcon {
+    display: none;
+  }
+}
+
+/* ── Sections ── */
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  padding-top: var(--spacing-scale-35);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  min-height: 28px;
+}
+
+.alignEnd {
+  flex-shrink: 0;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-scale-10);
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  /* 섹션 gap 10 + 10 = Figma Load More 상단 여백 20 */
+  padding-top: var(--spacing-scale-10);
+}
+
+/* 빈 결과 / 오류 메시지 박스 */
+.messageBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  padding: var(--spacing-scale-35);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  text-align: center;
+}
+
+.messageIcon {
+  color: var(--icon-neutral-secondary);
+}
+
+.messageTitle {
+  color: var(--foreground-neutral-primary);
+}
+
+.messageDesc {
+  color: var(--foreground-neutral-tertiary);
+}
+
+@media (max-width: 767px) {
+  .search {
+    padding-top: 48px;
+  }
+
+  .searchBar {
+    flex-wrap: wrap;
+    padding-left: var(--spacing-scale-15);
+  }
+
+  .query {
+    flex-basis: 100%;
+  }
+
+  .filters {
+    flex: 1;
+  }
+
+  .searchButton {
+    margin-left: auto;
+  }
+}

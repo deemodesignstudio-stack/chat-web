@@ -1,0 +1,58 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+  height: 112px;
+  padding: var(--spacing-scale-15);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  color: var(--icon-neutral-secondary);
+  text-align: left;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button.card:hover:not(:disabled) {
+  border-color: var(--border-neutral-strong);
+  box-shadow: var(--elevation-raised-small);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  font: var(--font-label-small);
+  letter-spacing: 0;
+  color: var(--foreground-neutral-secondary);
+}
+
+.line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* State=Disabled / 로딩 */
+.card:disabled,
+.loading {
+  cursor: default;
+  color: var(--icon-neutral-tertiary);
+}
+.card:disabled .text,
+.loading .text {
+  color: var(--foreground-neutral-tertiary);
+}
+
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

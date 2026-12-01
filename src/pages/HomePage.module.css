@@ -1,0 +1,63 @@
+.home {
+  /* 1024 높이에서 top 245 (화면 세로 중앙 부근) */
+  padding-top: clamp(88px, 24vh, 245px);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.line1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.name,
+.question {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.name {
+  background-image: linear-gradient(
+    to right,
+    var(--foreground-primary-gradation-highlight-from),
+    var(--foreground-primary-gradation-highlight-to)
+  );
+}
+
+.question {
+  width: fit-content;
+  background-image: linear-gradient(
+    to right,
+    var(--foreground-primary-gradation-heading-from),
+    var(--foreground-primary-gradation-heading-via) 50%,
+    var(--foreground-primary-gradation-heading-to)
+  );
+}
+
+.subtext {
+  padding-top: 16px;
+}
+
+.cards {
+  padding-top: 26px;
+  gap: var(--spacing-raw-12);
+}
+
+.refresh {
+  padding-top: 18px;
+}
+
+.input {
+  padding-top: 34px;
+}
+
+@media (max-width: 767px) {
+  .home {
+    padding-top: 40px;
+  }
+}

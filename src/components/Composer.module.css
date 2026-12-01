@@ -1,0 +1,77 @@
+.composer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+  width: 100%;
+  min-height: 158px;
+  padding: var(--spacing-scale-20) var(--spacing-scale-20) var(--spacing-scale-20) var(--spacing-scale-25);
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+  transition: border-color 0.15s ease;
+}
+
+.composer:focus-within {
+  border-color: var(--border-brand-primary);
+}
+
+.topRow,
+.bottomRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-scale-10);
+}
+.bottomRow {
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  max-height: 160px;
+  padding: 5px 0 0;
+  border: 0;
+  background: transparent;
+  resize: none;
+  outline: none;
+  color: var(--foreground-neutral-primary);
+  font: var(--font-body-medium);
+  letter-spacing: var(--font-body-medium-tracking);
+  field-sizing: content;
+}
+.input::placeholder {
+  color: var(--foreground-neutral-secondary);
+}
+.input:focus-visible {
+  box-shadow: none;
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-scale-10);
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+}
+
+.counter {
+  color: var(--foreground-neutral-tertiary);
+  font: var(--font-body-medium);
+  letter-spacing: var(--font-body-medium-tracking);
+}
+
+.sendButton[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* State=Disabled */
+.disabled {
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+}

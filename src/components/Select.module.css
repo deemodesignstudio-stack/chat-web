@@ -1,0 +1,117 @@
+.root {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-scale-05);
+  padding: 0 var(--spacing-scale-10);
+  background: var(--surface-neutral-tertiary);
+  border: 1px solid transparent;
+  color: var(--icon-neutral-secondary);
+  white-space: nowrap;
+  transition: border-color 0.15s ease;
+}
+
+.medium {
+  height: 32px;
+  font: var(--font-body-medium);
+  letter-spacing: var(--font-body-medium-tracking);
+}
+.small {
+  height: 28px;
+  font: var(--font-body-small);
+  letter-spacing: 0;
+}
+
+.control {
+  border-radius: var(--radius-control-large);
+}
+.pill {
+  border-radius: var(--radius-control-full);
+}
+.ghost {
+  border-radius: var(--radius-control-full);
+  background: transparent;
+}
+.ghost .value,
+.ghost.hasValue .value {
+  color: var(--foreground-neutral-secondary);
+}
+.ghost:hover:not(:disabled),
+.ghost.open {
+  border-color: transparent;
+  background: var(--surface-neutral-tertiary);
+}
+
+/* Value=Placeholder → tertiary, Value=Selected → secondary */
+.value {
+  color: var(--foreground-neutral-tertiary);
+}
+.hasValue .value {
+  color: var(--foreground-neutral-secondary);
+}
+
+.trigger:hover:not(:disabled),
+.open {
+  border-color: var(--border-neutral-strong);
+}
+
+/* State=Disabled */
+.trigger:disabled {
+  cursor: not-allowed;
+  background: var(--surface-neutral-primary);
+  border-color: var(--border-neutral-secondary);
+}
+.trigger:disabled .value {
+  color: var(--foreground-neutral-tertiary);
+}
+
+/* Menu/List */
+.menu {
+  position: absolute;
+  top: calc(100% + var(--spacing-scale-05));
+  left: 0;
+  z-index: 20;
+  min-width: 176px;
+  margin: 0;
+  padding: var(--spacing-scale-05);
+  list-style: none;
+  background: var(--surface-neutral-secondary);
+  border: 1px solid var(--border-neutral-primary);
+  border-radius: var(--radius-container-medium);
+}
+.menuEnd {
+  left: auto;
+  right: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--spacing-scale-10);
+  border-radius: var(--radius-control-large);
+  color: var(--foreground-neutral-secondary);
+  font: var(--font-body-medium);
+  letter-spacing: var(--font-body-medium-tracking);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.menu-small .item {
+  height: 28px;
+  font: var(--font-body-small);
+  letter-spacing: 0;
+}
+
+.active {
+  background: var(--surface-neutral-tertiary);
+}
+.selected {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-primary);
+}

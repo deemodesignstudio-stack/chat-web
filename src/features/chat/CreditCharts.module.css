@@ -1,0 +1,80 @@
+.lineWrap {
+  position: relative;
+}
+/* 끝점(r 3.5)이 플롯 경계 밖으로 반쯤 나가도 잘리지 않게 */
+.lineWrap :global(svg) {
+  overflow: visible;
+}
+
+.lineTotal {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  color: var(--foreground-neutral-primary);
+  font: var(--font-label-small);
+  letter-spacing: 0;
+  pointer-events: none;
+}
+
+.donut {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-35);
+  height: 105px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-scale-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--foreground-neutral-secondary);
+  font: var(--font-label-small);
+  letter-spacing: 0;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-scale-10);
+  white-space: nowrap;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: var(--spacing-scale-10);
+  height: 105px;
+}
+
+.teamBars {
+  min-width: 0;
+}
+
+.teamLabels,
+.teamValues {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--font-label-small);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.teamLabels {
+  color: var(--foreground-neutral-secondary);
+}
+.teamValues {
+  color: var(--foreground-neutral-tertiary);
+  text-align: right;
+}
+
+.legendDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}

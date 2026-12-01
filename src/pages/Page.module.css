@@ -1,0 +1,57 @@
+/* 페이지 공통 열: 756px 콘텐츠 + 하단 면책 문구 */
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--layout-content-max);
+  min-height: 100vh;
+}
+
+/* 메인·검색: 면책 문구는 화면 높이의 약 77% 지점 (1024 기준 y=790) */
+.disclaimerFloating {
+  margin-top: auto;
+  padding-top: 40px;
+  padding-bottom: clamp(24px, 21vh, 216px);
+}
+
+.heading {
+  font: var(--font-heading-h1);
+  letter-spacing: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.subtext {
+  color: var(--foreground-neutral-tertiary);
+  font: var(--font-body-medium);
+  letter-spacing: var(--font-body-medium-tracking);
+}
+
+.sectionLabel {
+  color: var(--foreground-neutral-secondary);
+  font: var(--font-label-small);
+  letter-spacing: 0;
+}
+
+/* 4열 카드 그리드 (메인 간격 12, 검색 간격 10) */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-scale-10);
+}
+
+@container (max-width: 560px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .heading {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .disclaimerFloating {
+    padding-bottom: 24px;
+  }
+}

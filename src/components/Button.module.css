@@ -1,0 +1,87 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-scale-05);
+  flex-shrink: 0;
+  padding: 0 var(--spacing-scale-10);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control-full);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.medium {
+  height: 32px;
+  font: var(--font-body-medium);
+  letter-spacing: var(--font-body-medium-tracking);
+}
+
+.small {
+  height: 28px;
+  font: var(--font-body-small);
+  letter-spacing: 0;
+}
+
+.iconOnly {
+  padding: 0;
+}
+.iconOnly.medium {
+  width: 32px;
+}
+.iconOnly.small {
+  width: 28px;
+}
+
+/* Main — brand 배경, 흰 라벨 */
+.main {
+  background: var(--surface-brand-primary);
+  color: var(--foreground-neutral-inverse);
+}
+.main:hover:not(:disabled) {
+  background: var(--surface-brand-primary-hover);
+}
+
+/* Alternative — 회색 면 */
+.alternative {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-secondary);
+}
+.alternative:hover:not(:disabled) {
+  border-color: var(--border-neutral-strong);
+}
+
+/* Outlined — 흰 면 + 테두리 (키워드 칩, "선택") */
+.outlined {
+  background: var(--surface-neutral-secondary);
+  border-color: var(--border-neutral-primary);
+  color: var(--foreground-neutral-secondary);
+}
+.outlined:hover:not(:disabled) {
+  border-color: var(--border-neutral-strong);
+  color: var(--foreground-neutral-primary);
+}
+
+/* Ghost — 배경 없음 (첨부, 새로고침, 전체 보기) */
+.ghost {
+  background: transparent;
+  color: var(--foreground-neutral-secondary);
+}
+.ghost:hover:not(:disabled) {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-primary);
+}
+
+/* Disabled (Figma State=Disabled) */
+.button:disabled {
+  cursor: not-allowed;
+  background: var(--surface-neutral-primary);
+  border-color: transparent;
+  color: var(--foreground-neutral-tertiary);
+}
+.ghost:disabled {
+  background: transparent;
+}

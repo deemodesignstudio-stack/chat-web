@@ -1,0 +1,84 @@
+/*
+ * Design tokens — Figma 「실습 파일 공유」 변수(Light)에서 옮겨옴.
+ * 이름은 Figma 변수 경로를 kebab-case로 바꾼 것 (surface/neutral/primary → --surface-neutral-primary).
+ * Figma에 없는 값은 아래 "보조 토큰"에 따로 모아 두었다.
+ */
+:root {
+  /* Surface */
+  --surface-neutral-primary: #f4f6f9;
+  --surface-neutral-secondary: #ffffff;
+  --surface-neutral-tertiary: #f1f4f8;
+  --surface-neutral-strong: #6a6e72;
+  --surface-neutral-inverse: #1a1a1a;
+  --surface-brand-primary: #5b3fe8;
+  --surface-success-primary: #2e7d51;
+
+  /* Border */
+  --border-neutral-primary: #dae3ef;
+  --border-neutral-secondary: #eaeaea;
+  --border-neutral-strong: #c2cddd;
+  --border-brand-primary: #5b3fe8; /* Figma: Border/Brand/Primary */
+
+  /* Foreground */
+  --foreground-neutral-primary: #1c1c1c;
+  --foreground-neutral-secondary: #6a6e72;
+  --foreground-neutral-tertiary: #a2a4a7;
+  --foreground-neutral-inverse: #ffffff;
+  --foreground-primary-gradation-highlight-from: #a13d99;
+  --foreground-primary-gradation-highlight-to: #7042db;
+  --foreground-primary-gradation-heading-from: #121212;
+  --foreground-primary-gradation-heading-via: #241c52;
+  --foreground-primary-gradation-heading-to: #5733eb;
+
+  /* Icon */
+  --icon-neutral-secondary: #6a6e72;
+  --icon-neutral-tertiary: #a2a4a7;
+  --icon-neutral-inverse: #ffffff;
+  --icon-neutral-on-strong: #f1f4f8;
+
+  /* Spacing */
+  --spacing-scale-05: 5px;
+  --spacing-scale-10: 10px;
+  --spacing-scale-15: 15px;
+  --spacing-scale-20: 20px;
+  --spacing-scale-25: 25px;
+  --spacing-scale-35: 35px;
+
+  /* Radius */
+  --radius-container-medium: 12px;
+  --radius-control-large: 14px;
+  --radius-control-full: 9999px;
+
+  /* Elevation */
+  --elevation-raised-small: 0 1px 3px #00000038;
+
+  /* Typography — Figma 텍스트 스타일 */
+  --font-family-base: 'Asta Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-heading-h1: 700 28px/1 var(--font-family-base);
+  --font-body-medium: 400 14px/1.5 var(--font-family-base);
+  --font-body-medium-tracking: -0.28px;
+  --font-body-small: 400 13px/1.4 var(--font-family-base);
+  --font-label-small: 500 12px/1.5 var(--font-family-base);
+
+  /* ── 보조 토큰 (Figma에 raw 값으로만 존재) ── */
+  --spacing-raw-08: 8px; /* System Controls 간격 */
+  --spacing-raw-12: 12px; /* 카드 그리드 간격 (메인) */
+
+  /* 차트 팔레트: 모두 brand(#5b3fe8)의 불투명도 변형 */
+  --chart-brand-15: rgb(91 63 232 / 0.15);
+  --chart-brand-25: rgb(91 63 232 / 0.25);
+  --chart-brand-28: rgb(91 63 232 / 0.28);
+  --chart-brand-30: rgb(91 63 232 / 0.3);
+  --chart-brand-50: rgb(91 63 232 / 0.5);
+  --chart-brand-55: rgb(91 63 232 / 0.55);
+  --chart-brand-60: rgb(91 63 232 / 0.6);
+  --chart-brand-75: rgb(91 63 232 / 0.75);
+
+  /* 인터랙션 (Figma에 Hover/Focus 상태 없음 — 구현 시 추가) */
+  --focus-ring: 0 0 0 2px var(--surface-neutral-secondary), 0 0 0 4px var(--border-brand-primary);
+  --surface-brand-primary-hover: #4c31d6;
+
+  /* Layout */
+  --layout-sidebar-width: 76px;
+  --layout-content-max: 756px;
+}
