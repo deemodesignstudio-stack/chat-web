@@ -8,6 +8,8 @@ Figma 시안(「실습 파일 공유」)을 React로 구현한 분석 어시스�
 
 데이터는 모두 목업입니다 (`src/data/`).
 
+**사이트:** https://deemodesignstudio-stack.github.io/chat-web/
+
 ## 실행
 
 Node.js 20 이상이 필요합니다.
@@ -15,8 +17,11 @@ Node.js 20 이상이 필요합니다.
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # 타입 검사 + 프로덕션 빌드
+npm run build    # 타입 검사 + 프로덕션 빌드 (base: /chat-web/)
+npm run deploy   # 빌드 후 gh-pages 브랜치로 GitHub Pages 배포
 ```
+
+GitHub Pages는 `gh-pages` 브랜치를 서비스합니다. `main`에 코드를 올린 뒤 `npm run deploy`를 실행해야 사이트에 반영됩니다.
 
 ### 상태 확인용 URL
 

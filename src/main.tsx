@@ -13,7 +13,7 @@ const ChatPage = lazy(() => import('./pages/ChatPage').then((m) => ({ default: m
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <EngineProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<AppShell />}>
             <Route index element={<HomePage />} />
